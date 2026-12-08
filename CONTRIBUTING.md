@@ -41,7 +41,12 @@ Commit subjects inside a PR are advisory — the PR title is what lands.
 2. Bootstrap commit on `main` (the only direct push an empty repo allows).
 3. Set merge settings: squash-only, per above.
 4. Set branch protection with the complete JSON config (a partial PUT silently
-   resets omitted fields), `enforce_admins: true`.
+   resets omitted fields). **`required_pull_request_reviews` must be an object,
+   not `null`** — with `null` the PR requirement is silently off and direct
+   pushes to `main` succeed. Working config: 0 required approvals, dismissal
+   off, `enforce_admins: true`, force-push and deletion off.
+   Note: protection needs a **public** repo (or a paid plan) — private repos on
+   the free plan 403 on both classic protection and rulesets.
 5. Prove protection with a deliberate `git push HEAD:main` and read the
    `GH006` rejection.
 6. Copy `templates/` into the new repo: title-check workflow + script + tests.
