@@ -5,8 +5,10 @@ may add project-specific rules on top, never in place of these.
 
 ## Commit and PR titles
 
-**`<type>: <subject>`** — lowercase, imperative, ≤72 chars, issue ref in
-parens when one exists: `fix: address sits 1px under the AA minimum (#17)`
+**`<type>: <subject> (#N)`** — lowercase, imperative, ≤72 chars including the
+ref, and the issue ref at the end is **required**: squash merge makes the PR
+title the commit message on `main`, so a title with no ref lands as an orphan
+commit nobody can trace. `fix: address sits 1px under the AA minimum (#17)`
 
 - Types, fixed: `build`, `ci`, `docs`, `designs`, `e2e`, `fix`, `test`, `chore`
 - No scopes, no footers, no full Conventional Commits spec.
